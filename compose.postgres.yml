@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: docurisk
+      POSTGRES_USER: docurisk
+      POSTGRES_PASSWORD: ${DOCURISK_POSTGRES_PASSWORD:?Set a local PostgreSQL password}
+    ports:
+      - "127.0.0.1:${DOCURISK_POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - docurisk_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "docurisk", "-d", "docurisk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  docurisk_pgdata:
